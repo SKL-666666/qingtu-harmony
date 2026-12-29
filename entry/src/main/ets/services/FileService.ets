@@ -135,7 +135,7 @@ export class FileService {
 
     let file: fileIo.File | null = null;
     try {
-      file = fileIo.openSync(uri, fileIo.OpenMode.READ_ONLY);
+      file = await fileIo.open(uri, fileIo.OpenMode.READ_ONLY);
       LogUtils.info('打开文件成功, fd: ' + file.fd);
 
       const imageSource: image.ImageSource = image.createImageSource(file.fd);
@@ -194,7 +194,7 @@ export class FileService {
     } finally {
       if (file !== null) {
         try {
-          fileIo.closeSync(file.fd);
+          await fileIo.close(file.fd);
         } catch (e) {
           LogUtils.warn('关闭文件失败');
         }
